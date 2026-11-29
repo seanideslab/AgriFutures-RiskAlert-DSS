@@ -52,6 +52,10 @@
   - B5：事前風險配對。
 - **測試期：** 2008-01 至 2024-03。
 
+## 每日實盤監測（2026-11-29 新增，論文之外）
+
+`live/` 與 `.github/workflows/agri-*.yml` 依論文規格每天更新逐契約資料、風險機率與 B3 狀態，並產生週報；論文結果（`src/`、`outputs/` 既有檔案）不受影響，每次執行都會檢查論文期間逐值一致。說明見 [live/README.md](live/README.md)。
+
 ## 授權
 
 程式碼以 GNU GPL v3 釋出（見 `LICENSE`）。`data/raw/` 的資料取自 pysystemtrade（GPL v3），來源與條件見 `data/raw/NOTICE.md`。
