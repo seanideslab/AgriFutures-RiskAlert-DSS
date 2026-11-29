@@ -1,0 +1,93 @@
+name: 農產品每日風險檢查
+
+# 美國收盤後執行：台灣時間週二～週六 07:40（UTC 23:40 週一～週五）。也可在 Actions 頁面手動 Run workflow。
+# 每天都更新資料與狀態並存回 repo；只有「需要注意」的事件（方向翻轉、AI 狀態改變、換月、隔日 WASDE、缺資料）才開 Issue＋寄 Email。
+on:
+  schedule:
+    - cron: "40 23 * * 1-5"
+  workflow_dispatch: {}
+  push:
+    branches: [live]   # 測試用，合併時移除
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: agri-live
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Taipei
+  PYTHONUTF8: "1"
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 安裝套件
+        run: pip install -r requirements.txt
+
+      - name: 前次資料日
+        id: prev
+        run: echo "asof=$(python -c "import json;print(json.load(open('outputs/live/latest.json'))['asof'])" 2>/dev/null || echo none)" >> "$GITHUB_OUTPUT"
+
+      - name: 抓 Yahoo 逐契約日資料
+        run: python live/fetch.py
+
+      - name: 延伸資料、重建面板（含論文期間一致性檢查）、每日決策
+        id: rep
+        run: |
+          python src/causal_chain.py > /dev/null
+          python live/extend.py
+          python live/build.py
+          python live/decide.py
+          ASOF=$(python -c "import json;print(json.load(open('outputs/live/latest.json'))['asof'])")
+          NOTIFY=$(python -c "import json;print(json.load(open('outputs/live/latest.json'))['notify'])")
+          echo "asof=$ASOF" >> "$GITHUB_OUTPUT"
+          if [ "$ASOF" != "${{ steps.prev.outputs.asof }}" ]; then echo "fresh=1" >> "$GITHUB_OUTPUT"; fi
+          echo "notify=$NOTIFY" >> "$GITHUB_OUTPUT"
+          python -c "import json;print(json.load(open('outputs/live/latest.json'))['title'])" > /tmp/title.txt
+
+      - name: 存回 repo
+        run: |
+          git config user.name "agri-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live/contracts data/live/fetch_log.json outputs/live
+          git commit -q -m "agri daily ${{ steps.rep.outputs.asof }}" || echo "沒有變更"
+          git push
+
+      - name: 發送通知（只在有事件）
+        if: steps.rep.outputs.fresh == '1' && steps.rep.outputs.notify == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: |
+          D=$(echo "${{ steps.rep.outputs.asof }}" | tr -d -)
+          cp "outputs/live/reports/daily_$D.md" /tmp/body.md
+          echo -e "\n[完整報告](https://github.com/${{ github.repository }}/blob/main/outputs/live/reports/daily_$D.md)" >> /tmp/body.md
+          python live/send_mail.py "$(cat /tmp/title.txt)" /tmp/body.md
+          gh issue create --assignee "${{ github.repository_owner }}" --title "$(cat /tmp/title.txt)" --body-file /tmp/body.md
+
+      - name: 執行失敗通知
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: |
+          T="農產品 $(date +%Y-%m-%d)｜每日檢查執行失敗"
+          echo "請看紀錄：https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" > /tmp/fail.md
+          python live/send_mail.py "$T" /tmp/fail.md || true
+          gh issue create --assignee "${{ github.repository_owner }}" --title "$T" --body-file /tmp/fail.md

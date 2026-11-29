@@ -5,3 +5,6 @@ outputs/panel/
 *.bak
 *.log
 .DS_Store
+data/live/multiple_prices/
+data/live/processed/
+outputs/live/panel/

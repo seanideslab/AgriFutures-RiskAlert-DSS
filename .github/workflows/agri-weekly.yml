@@ -1,0 +1,63 @@
+name: 農產品週報
+
+# 台灣時間週六 10:40（UTC 02:40）；COT 於美國週五下午公布。
+on:
+  schedule:
+    - cron: "40 2 * * 6"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: agri-live
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Taipei
+  PYTHONUTF8: "1"
+
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: CFTC COT 與週報
+        run: |
+          python live/cot.py
+          python live/weekly.py
+      - name: 存回 repo
+        run: |
+          git config user.name "agri-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull -q --rebase
+          git add data/live/cot.csv outputs/live
+          git commit -q -m "agri weekly $(date +%Y-%m-%d)" || echo "沒有變更"
+          git push
+      - name: 發送週報
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: |
+          F=$(python -c "import json;print(json.load(open('outputs/live/weekly_latest.json'))['report'])")
+          T=$(python -c "import json;print(json.load(open('outputs/live/weekly_latest.json'))['title'])")
+          cp "$F" /tmp/body.md
+          echo -e "\n[完整週報](https://github.com/${{ github.repository }}/blob/main/$F)" >> /tmp/body.md
+          python live/send_mail.py "$T" /tmp/body.md
+          gh issue create --assignee "${{ github.repository_owner }}" --title "$T" --body-file /tmp/body.md
+      - name: 執行失敗通知
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "請看紀錄：https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" > /tmp/fail.md
+          gh issue create --assignee "${{ github.repository_owner }}" --title "農產品週報 $(date +%Y-%m-%d)｜執行失敗" --body-file /tmp/fail.md

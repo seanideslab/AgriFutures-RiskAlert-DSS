@@ -38,8 +38,8 @@ def simulate_positions(d, target, i, cost_mult=1.0):
     return pd.DataFrame({"held": held, "gross": gross, "cost": cost, "trade_qty": trade, "roll_qty": roll_qty})
 
 
-def build_instrument(i):
-    d = pd.read_csv(f"{ROOT}/data/processed/{i}_v2.csv", index_col=0, parse_dates=True)   # v2 因果換月鏈
+def build_instrument(i, processed_dir=None):
+    d = pd.read_csv(f"{processed_dir or ROOT + '/data/processed'}/{i}_v2.csv", index_col=0, parse_dates=True)   # v2 因果換月鏈
     ps = cfg.loc[i, "Pointsize"]
     obs = (d.valued == 1) & d.dP.notna()
     dPo = d.dP.where(obs)                                          # 只用實際觀測到的價差估波動

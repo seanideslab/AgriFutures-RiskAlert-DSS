@@ -33,8 +33,9 @@ def next_in_cycle(c, cycle):
     return (y * 10000 + later[0] * 100) if later else ((y + 1) * 10000 + ms[0] * 100)
 
 
-def build(i, end=END):
-    m = pd.read_csv(f"{RAW}/multiple_prices_csv/{i}.csv", parse_dates=["DATETIME"])
+def build(i, end=END, mp_file=None):
+    """mp_file：替代的 multiple_prices 檔（live 延伸用）；預設為論文版 pysystemtrade 原始檔。"""
+    m = pd.read_csv(mp_file or f"{RAW}/multiple_prices_csv/{i}.csv", parse_dates=["DATETIME"])
     m["date"] = m.DATETIME.dt.normalize()
     m = m.sort_values("DATETIME")
     m = m[m.date.dt.dayofweek < 5]                              # 週末列（夜盤記錄）併入下一交易日
