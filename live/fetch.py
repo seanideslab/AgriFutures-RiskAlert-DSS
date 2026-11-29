@@ -1,6 +1,6 @@
 """Yahoo 逐契約日資料：抓六商品未到期契約（今天起 3 年內、PricedRollCycle 月份）與連續月 =F，增量併入 data/live/contracts。
 舊日資料保留；最近 7 天以新抓的值覆蓋（交易所結算偶有修正）。抓取失敗超過一半即以非零代碼結束（觸發失敗通知）。"""
-import os, sys, json, time, urllib.request, datetime as dt
+import os, sys, json, time, urllib.request, urllib.error, datetime as dt
 import pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
 from common import INST, RC, CONTRACTS, ysym, cont_sym, fname, next_in, expiry
@@ -21,8 +21,12 @@ def get(sym, period1):
             d = pd.DataFrame({"date": [dt.datetime.utcfromtimestamp(t).strftime("%Y-%m-%d") for t in r["timestamp"]],
                               "open": q["open"], "high": q["high"], "low": q["low"], "close": q["close"], "volume": q["volume"]})
             return d.dropna(subset=["close"])
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None                      # 尚未掛牌或已下市：視為無資料，不重試
+            err = e; time.sleep(5 * (k + 1))
         except Exception as e:
-            err = e; time.sleep(3 * (k + 1))
+            err = e; time.sleep(5 * (k + 1))
     raise RuntimeError(f"{sym}: {err}")
 
 
