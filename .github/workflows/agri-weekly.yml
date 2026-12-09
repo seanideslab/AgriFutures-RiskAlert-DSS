@@ -37,9 +37,10 @@ jobs:
         run: |
           git config user.name "agri-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull -q --rebase
+          # 先 commit 再 pull：未提交的週報檔會讓 pull --rebase 失敗（2026-12-05）
           git add data/live/cot.csv outputs/live
           git commit -q -m "agri weekly $(date +%Y-%m-%d)" || echo "沒有變更"
+          git pull -q --rebase --autostash
           git push
       - name: 發送週報
         env:
