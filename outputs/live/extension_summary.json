@@ -1,47 +1,47 @@
 {
  "CORN": {
-  "ext_days": 678,
-  "last": "2026-12-09",
+  "ext_days": 679,
+  "last": "2026-12-10",
   "price_real_from": "2025-10-16",
   "price_and_carry_real_from": "2026-10-16",
   "held_now": 20271200,
   "carry_now": 20270900
  },
  "SOYBEAN": {
-  "ext_days": 678,
-  "last": "2026-12-09",
+  "ext_days": 679,
+  "last": "2026-12-10",
   "price_real_from": "2026-09-15",
   "price_and_carry_real_from": "2026-09-15",
   "held_now": 20271100,
   "carry_now": 20270900
  },
  "WHEAT": {
-  "ext_days": 678,
-  "last": "2026-12-09",
+  "ext_days": 679,
+  "last": "2026-12-10",
   "price_real_from": "2025-10-15",
   "price_and_carry_real_from": "2026-10-15",
   "held_now": 20271200,
   "carry_now": 20270900
  },
  "COFFEE": {
-  "ext_days": 678,
-  "last": "2026-12-08",
+  "ext_days": 680,
+  "last": "2026-12-10",
   "price_real_from": "2026-08-03",
   "price_and_carry_real_from": "2026-11-02",
   "held_now": 20270300,
   "carry_now": 20261200
  },
  "COCOA": {
-  "ext_days": 678,
-  "last": "2026-12-08",
+  "ext_days": 680,
+  "last": "2026-12-10",
   "price_real_from": "2026-07-27",
   "price_and_carry_real_from": "2026-10-26",
   "held_now": 20270300,
   "carry_now": 20261200
  },
  "SUGAR11": {
-  "ext_days": 678,
-  "last": "2026-12-08",
+  "ext_days": 680,
+  "last": "2026-12-10",
   "price_real_from": "2026-07-31",
   "price_and_carry_real_from": null,
   "held_now": 20270300,
