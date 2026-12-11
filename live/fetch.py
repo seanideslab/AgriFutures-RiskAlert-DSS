@@ -2,6 +2,8 @@
 舊日資料保留；最近 7 天以新抓的值覆蓋（交易所結算偶有修正）。抓取失敗超過一半即以非零代碼結束（觸發失敗通知）。"""
 import os, sys, json, time, urllib.request, urllib.error, datetime as dt
 import pandas as pd
+from zoneinfo import ZoneInfo
+import glob
 sys.path.insert(0, os.path.dirname(__file__))
 from common import INST, RC, CONTRACTS, ysym, cont_sym, fname, next_in, expiry
 
@@ -41,7 +43,16 @@ def candidates(i, today):
     return out
 
 
+def final_date():
+    """最後一個已結算的美國交易日：美東 17:00 以後才算當天結算完成（CBOT 15:15、ICE 軟商品 13:30 結算）。
+    之前的日 K 是盤中或夜盤的未完成 K，不收。"""
+    now = dt.datetime.now(ZoneInfo("America/New_York"))
+    d = now.date() if now.hour >= 17 else now.date() - dt.timedelta(days=1)
+    return d.strftime("%Y-%m-%d")
+
+
 def merge(sym, new):
+    new = new[new.date <= FINAL]
     p = fname(sym)
     if os.path.exists(p):
         old = pd.read_csv(p, dtype={"date": str})
@@ -55,8 +66,22 @@ def merge(sym, new):
     return d.date.max()
 
 
+def purge_unsettled():
+    """移除既有檔案中晚於最後結算日的未完成 K（2026-12 以前 GitHub 排程延遲時曾寫入）"""
+    n = 0
+    for p in glob.glob(f"{CONTRACTS}/*.csv"):
+        d = pd.read_csv(p, dtype={"date": str})
+        k = d[d.date <= FINAL]
+        if len(k) < len(d):
+            k.to_csv(p, index=False); n += len(d) - len(k)
+    print(f"final settled date {FINAL}; removed {n} unsettled rows")
+
+
 def main():
+    global FINAL
+    FINAL = final_date()
     os.makedirs(CONTRACTS, exist_ok=True)
+    purge_unsettled()
     today = pd.Timestamp.today().normalize()
     syms = [(cont_sym(i)) for i in INST] + [ysym(i, c) for i in INST for c in candidates(i, today)]
     ok, fail, empty, last = 0, [], [], {}
