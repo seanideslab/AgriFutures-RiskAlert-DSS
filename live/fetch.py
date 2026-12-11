@@ -54,7 +54,7 @@ def final_date():
 def merge(sym, new):
     new = new[new.date <= FINAL]
     p = fname(sym)
-    if os.path.exists(p):
+    if os.path.exists(p) and len(pd.read_csv(p)):
         old = pd.read_csv(p, dtype={"date": str})
         cut = (pd.Timestamp.today() - pd.Timedelta(days=7)).strftime("%Y-%m-%d")
         new = new[(new.date > old.date.max()) | (new.date >= cut)]
@@ -89,7 +89,9 @@ def main():
         p = fname(s)
         start = 946684800
         if os.path.exists(p):
-            start = int((pd.Timestamp(pd.read_csv(p).date.max()) - pd.Timedelta(days=10)).timestamp())
+            mx = pd.read_csv(p).date.max()
+            if isinstance(mx, str):                  # 空檔（例如只有未結算 K 被移除）就從頭抓
+                start = int((pd.Timestamp(mx) - pd.Timedelta(days=10)).timestamp())
         try:
             d = get(s, start)
         except Exception as e:
