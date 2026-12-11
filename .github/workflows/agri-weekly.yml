@@ -1,6 +1,7 @@
 name: 農產品週報
 
-# 台灣時間週六 10:40（UTC 02:40）；COT 於美國週五下午公布。
+# 主要由 cron-job.org 觸發：台灣時間週六 10:40（請求主體 {"ref":"main"}）；COT 於美國週五下午公布。
+# 下面的 schedule 只是備援：同一份週報（同一個資料日）已經發過就不再通知。
 on:
   schedule:
     - cron: "40 2 * * 6"
@@ -30,9 +31,13 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: CFTC COT 與週報
+        id: wk
         run: |
+          PREV=$(python -c "import json;print(json.load(open('outputs/live/weekly_latest.json'))['asof'])" 2>/dev/null || echo none)
           python live/cot.py
           python live/weekly.py
+          NOW=$(python -c "import json;print(json.load(open('outputs/live/weekly_latest.json'))['asof'])")
+          if [ "$NOW" != "$PREV" ]; then echo "fresh=1" >> "$GITHUB_OUTPUT"; else echo "這份週報（資料日 $NOW）已經發過，不再通知"; fi
       - name: 存回 repo
         run: |
           git config user.name "agri-bot"
@@ -42,6 +47,7 @@ jobs:
           git pull -q --rebase --autostash
           git push
       - name: 發送週報
+        if: steps.wk.outputs.fresh == '1'
         env:
           GH_TOKEN: ${{ github.token }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}

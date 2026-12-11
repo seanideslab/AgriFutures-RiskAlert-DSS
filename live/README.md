@@ -2,7 +2,7 @@
 
 論文版（`src/`，資料至 2024-03-28）的程式本體不改，只加了兩個可選參數（`causal_chain.build(mp_file=)`、`core.build_instrument(processed_dir=)`），預設行為與論文版逐值相同。
 
-## 每日流程（`.github/workflows/agri-daily.yml`，台灣週二～週六 07:40）
+## 每日流程（`.github/workflows/agri-daily.yml`，cron-job.org 觸發：台灣週二～週六 07:40；GitHub 內建排程僅備援）
 
 1. `fetch.py`：用 Yahoo 抓六商品未到期契約的日資料（逐契約），以及連續月 `=F`，增量存進 `data/live/contracts/`。
 2. `extend.py`：把 pysystemtrade 的 multiple_prices 延伸到最新交易日。持有、遠月和 carry 契約都照 rollconfig 規則推算。
@@ -19,7 +19,7 @@
    - 隔日有 WASDE；
    - 持有契約沒有報價。
 
-## 週報（`agri-weekly.yml`，週六 10:40）
+## 週報（`agri-weekly.yml`，cron-job.org 觸發：週六 10:40；同一資料日不重複通知）
 
 `cot.py` 從 CFTC Socrata API（分類報告、僅期貨）抓 Managed Money 部位；`weekly.py` 產生週報，一律通知。
 
