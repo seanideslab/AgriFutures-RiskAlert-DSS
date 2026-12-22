@@ -1,10 +1,7 @@
 {
- "asof": "2026-12-18",
- "notify": 1,
- "title": "農產品 2026-12-18｜⚠️ 咖啡；11號糖",
- "events": [
-  "咖啡：原策略方向翻轉 中性 → 中性（預測 -0.3 → +0.3）",
-  "11號糖：AI 風險狀態 正常 → 減半（風險機率 11.7%；thR<=p<thP）"
- ],
- "report": "outputs/live/reports/daily_20261218.md"
+ "asof": "2026-12-21",
+ "notify": 0,
+ "title": "農產品 2026-12-21｜無需動作",
+ "events": [],
+ "report": "outputs/live/reports/daily_20261221.md"
 }
