@@ -59,11 +59,11 @@ jobs:
           cp "$F" /tmp/body.md
           echo -e "\n[完整週報](https://github.com/${{ github.repository }}/blob/main/$F)" >> /tmp/body.md
           python live/send_mail.py "$T" /tmp/body.md
-          gh issue create --assignee "${{ github.repository_owner }}" --title "$T" --body-file /tmp/body.md
+          gh issue create --title "$T" --body-file /tmp/body.md
       - name: 執行失敗通知
         if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           echo "請看紀錄：https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" > /tmp/fail.md
-          gh issue create --assignee "${{ github.repository_owner }}" --title "農產品週報 $(date +%Y-%m-%d)｜執行失敗" --body-file /tmp/fail.md
+          gh issue create --title "農產品週報 $(date +%Y-%m-%d)｜執行失敗" --body-file /tmp/fail.md
