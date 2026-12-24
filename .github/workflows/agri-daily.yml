@@ -64,30 +64,3 @@ jobs:
           git commit -q -m "agri daily ${{ steps.rep.outputs.asof }}" || echo "沒有變更"
           git pull -q --rebase --autostash
           git push
-
-      - name: 發送通知（只在有事件）
-        if: steps.rep.outputs.fresh == '1' && steps.rep.outputs.notify == '1'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GMAIL_USER: ${{ secrets.GMAIL_USER }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          MAIL_TO: ${{ secrets.MAIL_TO }}
-        run: |
-          D=$(echo "${{ steps.rep.outputs.asof }}" | tr -d -)
-          cp "outputs/live/reports/daily_$D.md" /tmp/body.md
-          echo -e "\n[完整報告](https://github.com/${{ github.repository }}/blob/main/outputs/live/reports/daily_$D.md)" >> /tmp/body.md
-          python live/send_mail.py "$(cat /tmp/title.txt)" /tmp/body.md
-          gh issue create --title "$(cat /tmp/title.txt)" --body-file /tmp/body.md
-
-      - name: 執行失敗通知
-        if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GMAIL_USER: ${{ secrets.GMAIL_USER }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          MAIL_TO: ${{ secrets.MAIL_TO }}
-        run: |
-          T="農產品 $(date +%Y-%m-%d)｜每日檢查執行失敗"
-          echo "請看紀錄：https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" > /tmp/fail.md
-          python live/send_mail.py "$T" /tmp/fail.md || true
-          gh issue create --title "$T" --body-file /tmp/fail.md
