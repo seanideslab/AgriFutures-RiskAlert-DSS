@@ -1,7 +1,9 @@
 {
- "asof": "2026-12-23",
- "notify": 0,
- "title": "農產品 2026-12-23｜無需動作",
- "events": [],
- "report": "outputs/live/reports/daily_20261223.md"
+ "asof": "2026-12-24",
+ "notify": 1,
+ "title": "農產品 2026-12-24｜⚠️ 11號糖",
+ "events": [
+  "11號糖：AI 風險狀態 減半 → 暫停（風險機率 19.9%；p>=thP）"
+ ],
+ "report": "outputs/live/reports/daily_20261224.md"
 }
