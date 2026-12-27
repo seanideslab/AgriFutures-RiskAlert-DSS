@@ -1,0 +1,44 @@
+# Post hoc analyses: what does the B3 alert time?
+
+These analyses ask whether B3's cut in tail loss depends on *when* the alert fires, on the size of the position it acts on, or only on how much exposure it removes.
+They use the stored out-of-sample probabilities and the same trades, rolls and costs as the main study. Nothing in `src/`, `outputs/` or `live/` is changed.
+
+**All of this is post hoc.** [`plan.md`](plan.md) says what was written down before each run and what was not.
+
+## Run
+
+    pip install -r requirements.txt
+    python src/causal_chain.py && python src/core.py    # builds outputs/panel/
+    python posthoc/run.py                               # all parts; or name one: delay, placebo, strata, rules, review
+
+The parts are independent and can run at the same time. All seeds are fixed.
+
+## Outputs (`posthoc/outputs/`)
+
+| File | Content | Plan |
+|---|---|---|
+| `delay_policy.csv`, `delay_bootstrap.csv` | B3 with its probability delayed by 1 to 250 trading days | A |
+| `placebo_b3.csv`, `placebo_draws.csv` | B3's exposure path, or its probabilities, moved to wrong dates | B, C |
+| `placebo_rules.csv` | The same test for the position-size rule and the volatility signal, and within calendar years | J, part unplanned |
+| `placebo_strata.csv` | Exposure shuffled only among days with similar position size | E |
+| `placebo_size_removed.csv` | Wrong-date test after position size is removed from the score or from the label | H, I |
+| `policies.csv` | Every policy: forecast skill, return, volatility, ES95, drawdown, turnover, cost | D, F, G, H, I, K |
+| `brier_differences.csv`, `contrasts.csv` | Paired differences with 20-day block-bootstrap 95% intervals | D, F, G, H, I, K, L |
+| `robustness.csv` | By commodity, leaving out one commodity or year, subperiods, fixed thresholds | L, part unplanned |
+| `daily_returns.csv`, `caps.json`, `forecast_by_state.csv` | Daily portfolio returns, yearly caps, mean position size in each B3 state | |
+
+ES95, returns and volatility are fractions of capital unless the column name ends in `_pp` (percentage points); ES95 in `robustness.csv` is in percent. ES95 is daily; returns and volatility are annual.
+
+## Policy names
+
+| Name | Meaning |
+|---|---|
+| `B0`, `B3`, `B5` | As in the main study |
+| `rule` | Position-size rule: the size of the forecast, \|F\|, drives B3's state machine; no model |
+| `cap_b3`, `cap_rule` | Plain cap on \|F\|, with the same past volatility as `B3` or as `rule`; no model and no states |
+| `logit_F`, `logit_other14` | B3 refitted on \|F\| alone, or on the other 14 features |
+| `abs_15`, `abs_F`, `abs_other14` | The same feature sets with an absolute loss label |
+| `size_neutral_15` | 15 features, loss budget scaled by the current position |
+| `residual` | B3's score with position size regressed out |
+
+Released under the repository's GNU GPL v3. For research only; not investment advice.

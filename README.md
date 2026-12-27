@@ -21,6 +21,7 @@
 | `outputs/metrics/` | 論文表格與文字中的所有指標（`supplement.json`：5.2 節同門檻比較與 5.4 節警示計分） |
 | `outputs/experiment_log.csv` | 全部政策候選試驗紀錄 |
 | `outputs/manifests/` | 資料品質、環境與檔案雜湊 |
+| `posthoc/` | 事後分析（2026-12-27 新增）：警示時機的安慰劑檢定、部位大小規則與單純上限的比較；見 [posthoc/README.md](posthoc/README.md) |
 
 ## 重跑（Python 3.10 以上）
 
