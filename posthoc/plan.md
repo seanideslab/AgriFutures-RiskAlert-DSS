@@ -52,3 +52,25 @@ K. Cap c matched to the |forecast| rule's validation volatility: does the state 
 L. ES95/daily s.d. differences with block bootstrap; leave-one-commodity-out and leave-one-year-out ES95 difference, rule minus B3.
 
 Execution notes for Addendum 4: 300 rotations were run instead of the planned 500 (smallest p = 1/301). The regression in H uses past out-of-sample predictions from 2005; for 2005 itself, which is validation only, it is fitted in-sample. All results are reported in review_tests.json.
+
+# Addendum 5 (2026-12-28, before running; prompted by a simulated referee report on the v2 manuscript, after all of A-L were known)
+M. Scale-mixture counterfactual. Keep each day's |F| path and the exposure path of every policy; permute the days of the six commodities'
+   volatility-standardized returns jointly (2,000 draws; also within calendar year), before costs. Compare the actual ES95/s.d. difference
+   (cap - B0, rule - B0, B3 - B0) with its permutation distribution. The permutation mean is the part that comes from trimming the scale mixture;
+   the remainder is the part that needs large positions to coincide with bad standardized returns. Both parts are reported.
+N. Stronger models. LightGBM classifier (200 trees, learning rate 0.03, 15 leaves, min 200 per leaf, L2 = 1; not tuned) on the original and the
+   absolute label with all 15 features; LightGBM 95% quantile regression of the 5-day loss in capital units with all 15 features (direct tail target).
+   Same walk-forward, state machine and selection. Read against the |forecast| rule and the cap: if none has a lower ES95, the conclusion does not
+   depend on the logistic form; if one does, the conclusion is narrowed.
+O. Wider thresholds. Reduce quantiles {.5,.6,.7,.8} and pause quantiles {.7,.8,.9,.95} (pause > reduce), m in {1,3}, for B3 and the rule.
+P. Bootstrap block length 20, 40, 60, 120 days and the automatic length (Politis-White 2004, corrected 2009) for the main contrasts.
+Q. Alternatives to recovery memory: B2 on an exponentially smoothed probability (half-life 5, 10, 20 days). Switches, cost, ES95.
+R. Romano-Wolf step-down over the post hoc ES95 contrasts of Table 3 (block bootstrap, 20 and 60 days).
+S. Cocoa. ES95 of B0, B3 and the rule by subperiod and year; which days make the difference.
+T. Every wrong-date and within-size placebo repeated with 2,000 draws; the within-size one after costs too.
+
+Execution note (2026-12-28, after the first run of N): the first run gave the quantile model a target of about 1e-6, because the loss was already a
+fraction of capital; it is rerun with the loss in percent. In the first run LightGBM on the absolute label had a lower ES95 than the |forecast| rule
+(0.260% v 0.305%) at lower volatility (1.80% v 2.21%). Since ES95 falls with volatility, the following matched controls were added after seeing this:
+U. for each LightGBM policy, a cap whose validation volatility equals that policy's; ES95/s.d. differences from the rule and from that cap;
+   the within-size shuffle of its exposure path (500 draws, before costs); LightGBM with |forecast| only; LightGBM on the size-neutral label.

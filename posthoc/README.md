@@ -41,4 +41,28 @@ ES95, returns and volatility are fractions of capital unless the column name end
 | `size_neutral_15` | 15 features, loss budget scaled by the current position |
 | `residual` | B3's score with position size regressed out |
 
+## Second batch of checks (`checks.py`, `posthoc/outputs_checks/`)
+
+Addendum 5 of [`plan.md`](plan.md), written before the batch was run except where its execution note says otherwise.
+
+    pip install lightgbm
+    python posthoc/checks.py                 # all parts; or name some: mixture, models, grid, ...
+
+It reads `posthoc/outputs/` and writes to `posthoc/outputs_checks/`; set `CHECKS_OUT` to write somewhere else and compare.
+
+| File | Content | Plan |
+|---|---|---|
+| `mixture.csv`, `std_return_by_size.csv`, `corr_by_mean_size.csv` | Positions kept, market returns permuted: how much of the thinner tail is arithmetic | M |
+| `model_lgbm_*.csv`, `daily_lgbm_*.csv` | LightGBM alerts: skill, policy results, matched caps, within-size shuffles, daily returns | N, U |
+| `neutral_by_size.csv`, `neutral_brier_diff.csv` | Skill of the size-neutral label by position size | U |
+| `grid.csv`, `grid_diff.csv` | Wider threshold grid | O |
+| `block_length.csv`, `block_ratio.csv`, `romano_wolf.csv` | Bootstrap block lengths and step-down adjusted p-values | P, R |
+| `memory.csv` | Smoothed probability instead of recovery memory | Q |
+| `cocoa.csv` | Cocoa by year and subperiod | S |
+| `placebo2000_1.csv` to `placebo2000_7.csv` | Wrong-date and within-size placebos with 2,000 draws | T |
+
+**Reproducibility.** Every file except those of the 15-feature LightGBM models comes back to about 14 decimals after a clean rebuild of `outputs/panel/`.
+The 15-feature LightGBM models are more sensitive: a rebuild can change the panel in its 14th decimal, which moves a few observations across histogram bins.
+`lgbm_rebuild.csv` shows both runs. ES95 moves by at most 0.007 percentage points, and the sign and 95% significance of each ES95 difference from the rule stay the same.
+
 Released under the repository's GNU GPL v3. For research only; not investment advice.
