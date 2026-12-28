@@ -205,6 +205,9 @@ def bootstrap(X, stat, seed, draws=2000):
 
 def contrasts(ser):
     """Paired differences with 20-day moving-block bootstrap intervals. Each group keeps the seed it was first run with."""
+    daily = pd.read_csv(f"{E.ROOT}/outputs/daily/daily_pnl.csv.gz", parse_dates=["date"])
+    main = {k: V.port_series(daily[daily.policy == k]) for k in ("B1", "B2", "B4")}  # only for the tail ratios
+    post_hoc, ser = list(ser), {**ser, **main}
     names = list(ser)
     X = np.column_stack([ser[k].reindex(B0.index).values for k in names])
     j0 = names.index("B0")
@@ -224,8 +227,10 @@ def contrasts(ser):
                                     ("logit_F", "rule"), ("logit_other14", "B3"), ("abs_15", "B3"), ("abs_15", "rule"),
                                     ("residual", "B3"), ("size_neutral_15", "B3")]),
         (levels, LEVELS, 20261229, [("abs_15", "abs_F"), ("abs_15", "abs_other14"), ("logit_other14", "rule")]),
-        (levels, LEVELS, 20261227, [(k, "B0") for k in names if k not in ("B0", "logit_other14", "abs_F", "abs_other14")]),
-        (ratios, RATIOS, 5, [("rule", "B0"), ("rule", "B3"), ("cap_b3", "B0"), ("cap_rule", "B0"), ("rule", "cap_rule")])]
+        (levels, LEVELS, 20261227, [(k, "B0") for k in post_hoc if k not in ("B0", "logit_other14", "abs_F", "abs_other14")]),
+        (ratios, RATIOS, 5, [("rule", "B0"), ("rule", "B3"), ("cap_b3", "B0"), ("cap_rule", "B0"), ("rule", "cap_rule"),
+                             ("B3", "B2"), ("B3", "B1"), ("B3", "B4"), ("B3", "B5"), ("cap_b3", "B3"),
+                             ("logit_F", "B3"), ("logit_other14", "B3"), ("rule", "B5")])]
     rows = []
     for stat, metrics_, seed, pairs in groups:
         obs, bs = bootstrap(X, stat, seed)

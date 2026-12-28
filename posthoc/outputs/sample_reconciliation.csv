@@ -1,0 +1,16 @@
+step,CORN,SOYBEAN,WHEAT,COFFEE,COCOA,SUGAR11,ALL
+calendar records,4109,4099,4095,4091,4090,4090,24574
+"no score, flagged for review",31,0,0,37,0,0,68
+"no score, no-quote day",13,0,0,0,0,0,13
+scored,4065,4099,4095,4054,4090,4090,24493
+"scored, label not matured at the end of the data",6,6,6,6,6,6,36
+"scored, loss window contains a forced roll",5,5,5,0,0,0,15
+evaluation sample,4054,4088,4084,4048,4084,4084,24442
+status OK,4032,4086,4094,4054,4086,4090,24442
+status NO_QUOTE_HOLD,45,12,0,0,4,0,61
+status REVIEW_NO_SCORE,31,0,0,37,0,0,68
+status UNSCORABLE_FORCED_ROLL,1,1,1,0,0,0,3
+"status OK, in evaluation sample",4021,4075,4083,4048,4080,4084,24391
+"status NO_QUOTE_HOLD, in evaluation sample",32,12,0,0,4,0,48
+"status REVIEW_NO_SCORE, in evaluation sample",0,0,0,0,0,0,0
+"status UNSCORABLE_FORCED_ROLL, in evaluation sample",1,1,1,0,0,0,3

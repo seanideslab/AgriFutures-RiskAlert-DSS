@@ -10,6 +10,7 @@ They use the stored out-of-sample probabilities and the same trades, rolls and c
     pip install -r requirements.txt
     python src/causal_chain.py && python src/core.py    # builds outputs/panel/
     python posthoc/run.py                               # all parts; or name one: delay, placebo, strata, rules, review
+    python posthoc/reconcile.py                         # sample reconciliation, a few seconds
 
 The parts are independent and can run at the same time. All seeds are fixed.
 
@@ -24,6 +25,7 @@ The parts are independent and can run at the same time. All seeds are fixed.
 | `placebo_size_removed.csv` | Wrong-date test after position size is removed from the score or from the label | H, I |
 | `policies.csv` | Every policy: forecast skill, return, volatility, ES95, drawdown, turnover, cost | D, F, G, H, I, K |
 | `brier_differences.csv`, `contrasts.csv` | Paired differences with 20-day block-bootstrap 95% intervals | D, F, G, H, I, K, L |
+| `sample_reconciliation.csv` | From the 24,574 records of the B3 decision log to the 24,442 observations of the forecast evaluation sample | unplanned |
 | `robustness.csv` | By commodity, leaving out one commodity or year, subperiods, fixed thresholds | L, part unplanned |
 | `daily_returns.csv`, `caps.json`, `forecast_by_state.csv` | Daily portfolio returns, yearly caps, mean position size in each B3 state | |
 
