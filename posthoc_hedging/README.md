@@ -19,7 +19,7 @@ It imports the package's modules unchanged and reads its `out/v2/` files.
     python rerun.py eval --markets dev --tag dev
 
 The published numbers come from Python 3.13.14, numpy 2.5.3, pandas 3.0.5 and torch 2.14.1 (CPU). Weekly ratios can differ slightly between computers.
-All 10,260 runs finished. `eval` also writes seed-level, bootstrap and run-level tables, which are not stored here because of their size.
+All 10,260 jobs finished (28,500 trained networks, since one job can train several). Noise images are drawn separately for each seed. `eval` also writes seed-level, bootstrap and run-level tables, which are not stored here because of their size.
 
 ## Results (`results/`)
 
