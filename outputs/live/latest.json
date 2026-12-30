@@ -1,7 +1,9 @@
 {
- "asof": "2026-12-28",
- "notify": 0,
- "title": "農產品 2026-12-28｜無需動作",
- "events": [],
- "report": "outputs/live/reports/daily_20261228.md"
+ "asof": "2026-12-29",
+ "notify": 1,
+ "title": "農產品 2026-12-29｜⚠️ 可可",
+ "events": [
+  "可可：AI 風險狀態 正常 → 減半（風險機率 10.6%；thR<=p<thP）"
+ ],
+ "report": "outputs/live/reports/daily_20261229.md"
 }
