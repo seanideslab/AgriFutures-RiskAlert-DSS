@@ -67,4 +67,19 @@ It reads `posthoc/outputs/` and writes to `posthoc/outputs_checks/`; set `CHECKS
 The 15-feature LightGBM models are more sensitive: a rebuild can change the panel in its 14th decimal, which moves a few observations across histogram bins.
 `lgbm_rebuild.csv` shows both runs. ES95 moves by at most 0.007 percentage points, and the sign and 95% significance of each ES95 difference from the rule stay the same.
 
+## Third batch of checks (`checks2.py`, `posthoc/outputs_checks2/`)
+
+Run without a written plan; see the note on batch 6 in [`plan.md`](plan.md).
+
+    python posthoc/checks2.py                # all parts; or name some: thresholds, buffer, fz
+
+| File | Content | Plan |
+|---|---|---|
+| `thresholds_*.csv` | Thresholds from each commodity's own past scores | V |
+| `buffer_*.csv` | No-trade buffers, and days on which no order is filled | W |
+| `fz_*.csv` | Models trained on a joint value-at-risk and expected-shortfall loss | X |
+
+`*_policies.csv` holds policy results, `*_contrasts.csv` paired differences with 20-day block-bootstrap 95% intervals, `*_daily.csv` daily portfolio returns.
+The joint-loss results can move slightly with the number of numerical threads.
+
 Released under the repository's GNU GPL v3. For research only; not investment advice.

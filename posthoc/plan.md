@@ -74,3 +74,12 @@ fraction of capital; it is rerun with the loss in percent. In the first run Ligh
 (0.260% v 0.305%) at lower volatility (1.80% v 2.21%). Since ES95 falls with volatility, the following matched controls were added after seeing this:
 U. for each LightGBM policy, a cap whose validation volatility equals that policy's; ES95/s.d. differences from the rule and from that cap;
    the within-size shuffle of its exposure path (500 draws, before costs); LightGBM with |forecast| only; LightGBM on the size-neutral label.
+
+# Note on batch 6 (2026-12-30, written after the runs; no plan was written beforehand)
+V. Thresholds taken from each commodity's own past scores, for B3 and the |forecast| rule. Prompted by the question why the rule protects less in cocoa.
+W. No-trade buffer of 10% and 20% of the average position for every policy, and no execution on closes with a move of 2.5 or 3 s.d. or more
+   (also with the next two days blocked).
+X. Joint value-at-risk and expected-shortfall loss (FZ0, 5%) on the next one-day return: 15 features, the other 14, and |forecast| with its logarithm.
+   The 15-feature model had a much higher loss than |forecast| because it lacked log |forecast|; a fourth model, 15 features with log |forecast|,
+   was added after seeing this. All four are in fz_policies.csv, fz_skill.csv and fz_contrasts.csv.
+All of A to U were known when these were run. Every variant that was run is in posthoc/outputs_checks2/.
