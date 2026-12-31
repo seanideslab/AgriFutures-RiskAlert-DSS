@@ -1,0 +1,11 @@
+# Threshold selection without a return tolerance; joint VaR-ES loss on five-day targets
+
+`rules.md` (in Chinese) was written after the switched-off years were known and before these runs; the execution note was added afterwards. The five-day targets had no written plan.
+
+- `nSEL.py`: validation results of every candidate threshold setting, by sample (`old`, `oldx`: six markets to 2024Q1 and to December 2026; `new`, `newx`: eight further markets) and policy.
+- `nSELe.py`: the three selection rules (R: return tolerance, N: none, V: half the base volatility), bootstrap probability that no setting passes, and re-simulated policies.
+- `nCK.py`, `nPOOL.py`: years in which the rules choose different settings; 14-market combination.
+- `nFZ5p.py`: joint VaR-ES model on the five-day maximum cumulative loss (`mcl`) or five-day net return (`net`).
+- `outputs/`: logs and daily portfolio returns.
+
+Scripts use the working paths of the original run (`/tmp/w`) and need the licensed settlement prices for the samples after March 2024.
