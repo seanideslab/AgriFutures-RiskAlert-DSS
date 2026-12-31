@@ -7,6 +7,7 @@
 - `ndiag.py`, `ndiag2.py`, `nF2.py`, `nFm.py`, `n14.py`: checks added after the planned contrasts.
 - `ndl.py`, `ndl2.py`, `nx.py`, `nbuild2.py`: settlement prices for April 2024 – December 2026 (Databento account needed).
 - `sdl.py`, `spr.py`: quoted spreads of the held contract before settlement, and costs based on them.
+- `savF.py`, `nEV.py`: single-input model series for the extension, and all contrasts repeated at equal volatility (ES95 / s.d.) in four samples and in the 14-market portfolios; added after the results were known.
 - `outputs/`: logs and daily portfolio returns by policy.
 
 Prices and quotes are licensed and not included. Scripts use the working paths of the original run (`/tmp/w`).
