@@ -9,3 +9,8 @@
 - `outputs/`: logs and daily portfolio returns.
 
 Scripts use the working paths of the original run (`/tmp/w`) and need the licensed settlement prices for the samples after March 2024.
+
+Added later:
+
+- `nSELf.py`: as `nSELe.py`, but for `newx` the state machine carries over from 2008 instead of restarting in January 2024 (the rule's ES95 is 0.331 and not 0.334). `select_newx.txt`, `daily_newx.csv` and `pool_14_ext.txt` come from this version.
+- `nZI.py`: pauses replaced by half positions under permuted returns. `nMIX.py`: ES95 / s.d. in the extension by year, without 2025, and with years scaled to equal volatility.

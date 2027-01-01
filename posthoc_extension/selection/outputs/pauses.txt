@@ -1,0 +1,15 @@
+B0                     act 2.381 perm-B0 +0.000 [0.000,0.000] | cond vol CV 0.29 mixture kurt 3.99 zero share port 0.000 inst 0.007 top5%/rms 1.45
+cap                    act 2.304 perm-B0 -0.041 [-0.090,0.004] | cond vol CV 0.24 mixture kurt 3.70 zero share port 0.000 inst 0.007 top5%/rms 1.41
+rule                   act 2.211 perm-B0 +0.005 [-0.104,0.117] | cond vol CV 0.35 mixture kurt 4.45 zero share port 0.003 inst 0.313 top5%/rms 1.48
+F                      act 2.214 perm-B0 +0.019 [-0.098,0.135] | cond vol CV 0.39 mixture kurt 4.80 zero share port 0.003 inst 0.353 top5%/rms 1.52
+B3                     act 2.432 perm-B0 +0.078 [-0.042,0.195] | cond vol CV 0.46 mixture kurt 5.72 zero share port 0.002 inst 0.276 top5%/rms 1.68
+B3~                    act 2.432 perm-B0 +0.078 [-0.042,0.195] | cond vol CV 0.46 mixture kurt 5.72 zero share port 0.002 inst 0.276 top5%/rms 1.68
+B3 pause->0.5          act 2.378 perm-B0 -0.006 [-0.065,0.053] | cond vol CV 0.29 mixture kurt 4.10 zero share port 0.000 inst 0.007 top5%/rms 1.49
+rule~                  act 2.211 perm-B0 +0.005 [-0.104,0.117] | cond vol CV 0.35 mixture kurt 4.45 zero share port 0.003 inst 0.313 top5%/rms 1.48
+rule pause->0.5        act 2.347 perm-B0 -0.027 [-0.068,0.014] | cond vol CV 0.27 mixture kurt 3.89 zero share port 0.000 inst 0.007 top5%/rms 1.46
+F pause->0.5           act 2.357 perm-B0 -0.023 [-0.062,0.017] | cond vol CV 0.27 mixture kurt 3.94 zero share port 0.000 inst 0.007 top5%/rms 1.47
+pause share {'B0': np.float64(0.0), 'cap': np.float64(0.0), 'rule': np.float64(0.3055083029566626), 'F': np.float64(0.34576751721344673), 'B3': np.float64(0.2692588092345079)} {'B0': np.float64(0.0), 'cap': np.float64(0.0), 'rule': np.float64(0.14880518428513567), 'F': np.float64(0.11992709599027947), 'B3': np.float64(0.2259214256784123)}
+{'B3': [0.047, 0.12, 0.252, 0.747], 'rule': [0.0, 0.063, 0.407, 0.865], 'F': [0.0, 0.074, 0.526, 0.904]}
+B3 pause->0.5 - B3 -0.084 [-0.155,-0.011]
+rule pause->0.5 - rule -0.031 [-0.122,0.059]
+F pause->0.5 - F -0.042 [-0.138,0.051]

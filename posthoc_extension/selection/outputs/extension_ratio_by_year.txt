@@ -1,0 +1,16 @@
+B3R    all 2.55 ex2025 2.68 | {2024: np.float64(2.55), 2025: np.float64(2.3), 2026: np.float64(2.74)} | year-standardized 2.54 | vol {2024: np.float64(3.55), 2025: np.float64(6.11), 2026: np.float64(3.24)}
+B3N    all 2.56 ex2025 2.71 | {2024: np.float64(2.55), 2025: np.float64(2.26), 2026: np.float64(2.77)} | year-standardized 2.57 | vol {2024: np.float64(3.55), 2025: np.float64(3.1), 2026: np.float64(2.78)}
+B3V    all 2.56 ex2025 2.71 | {2024: np.float64(2.55), 2025: np.float64(2.26), 2026: np.float64(2.77)} | year-standardized 2.57 | vol {2024: np.float64(3.55), 2025: np.float64(3.1), 2026: np.float64(2.78)}
+ruleR  all 2.22 ex2025 2.30 | {2024: np.float64(1.94), 2025: np.float64(2.07), 2026: np.float64(2.55)} | year-standardized 2.22 | vol {2024: np.float64(2.34), 2025: np.float64(2.63), 2026: np.float64(2.19)}
+ruleN  all 2.22 ex2025 2.30 | {2024: np.float64(1.94), 2025: np.float64(2.07), 2026: np.float64(2.55)} | year-standardized 2.22 | vol {2024: np.float64(2.34), 2025: np.float64(2.63), 2026: np.float64(2.19)}
+ruleV  all 2.27 ex2025 2.31 | {2024: np.float64(2.0), 2025: np.float64(2.17), 2026: np.float64(2.51)} | year-standardized 2.27 | vol {2024: np.float64(2.78), 2025: np.float64(3.17), 2026: np.float64(2.63)}
+FR     all 2.28 ex2025 2.39 | {2024: np.float64(1.93), 2025: np.float64(2.08), 2026: np.float64(2.67)} | year-standardized 2.27 | vol {2024: np.float64(2.34), 2025: np.float64(2.72), 2026: np.float64(2.47)}
+FN     all 2.28 ex2025 2.39 | {2024: np.float64(1.93), 2025: np.float64(2.08), 2026: np.float64(2.67)} | year-standardized 2.27 | vol {2024: np.float64(2.34), 2025: np.float64(2.72), 2026: np.float64(2.47)}
+FV     all 2.20 ex2025 2.16 | {2024: np.float64(1.87), 2025: np.float64(2.25), 2026: np.float64(2.51)} | year-standardized 2.27 | vol {2024: np.float64(4.4), 2025: np.float64(3.9), 2026: np.float64(3.05)}
+capV   all 2.20 ex2025 2.18 | {2024: np.float64(1.86), 2025: np.float64(2.21), 2026: np.float64(2.48)} | year-standardized 2.24 | vol {2024: np.float64(3.32), 2025: np.float64(3.04), 2026: np.float64(2.68)}
+B0     all 2.20 ex2025 2.13 | {2024: np.float64(1.95), 2025: np.float64(2.26), 2026: np.float64(2.36)} | year-standardized 2.26 | vol {2024: np.float64(7.42), 2025: np.float64(6.21), 2026: np.float64(4.89)}
+capR   all 2.20 ex2025 2.18 | {2024: np.float64(1.86), 2025: np.float64(2.21), 2026: np.float64(2.48)} | year-standardized 2.25 | vol {2024: np.float64(3.44), 2025: np.float64(3.12), 2026: np.float64(2.75)}
+all capR - B3R -0.357 [-0.562, -0.155]
+all ruleR - B3R -0.331 [-0.552, -0.059]
+ex2025 capR - B3R -0.504 [-0.713, -0.228]
+ex2025 ruleR - B3R -0.381 [-0.698, 0.045]
