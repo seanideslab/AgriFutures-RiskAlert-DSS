@@ -1,0 +1,47 @@
+CORN mean/assumed 0.82 {1: 0.8, 2: 0.8, 3: 0.8, 4: 0.8, 5: 0.8, 6: 0.8, 7: 0.8, 8: 0.9, 9: 0.9, 10: 0.9, 11: 0.8, 12: 0.8}
+SOYBEAN mean/assumed 1.08 {1: 0.8, 2: 0.8, 3: 0.8, 4: 0.7, 5: 1.2, 6: 1.5, 7: 1.0, 8: 1.2, 9: 1.4, 10: 1.3, 11: 1.0, 12: 1.0}
+WHEAT mean/assumed 6.88 {1: 1.0, 2: 1.0, 3: 0.9, 4: 9.1, 5: 28.9, 6: 27.2, 7: 1.8, 8: 1.7, 9: 1.7, 10: 1.6, 11: 1.2, 12: 1.1}
+COFFEE mean/assumed 0.86 {1: 0.8, 2: 1.0, 3: 1.0, 4: 0.8, 5: 0.8, 6: 0.7, 7: 0.9, 8: 0.9, 9: 1.0, 10: 0.9, 11: 0.8, 12: 0.8}
+COCOA mean/assumed 0.78 {1: 1.0, 2: 0.7, 3: 0.7, 4: 0.9, 5: 1.0, 6: 0.9, 7: 0.9, 8: 0.8, 9: 0.7, 10: 0.6, 11: 0.6, 12: 0.7}
+SUGAR11 mean/assumed 1.03 {1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.1, 8: 1.0, 9: 1.0, 10: 1.1, 11: 1.1, 12: 1.0}
+== base 4115
+  B0      ES 0.879 r 2.39 ret 1.87 cost 0.455 = trade 0.303 + roll 0.152 | wheat trade 0.206 roll 0.035
+  alert   ES 0.428 r 2.43 ret 0.30 cost 0.277 = trade 0.221 + roll 0.056 | wheat trade 0.146 roll 0.007
+  single  ES 0.287 r 2.21 ret 0.99 cost 0.269 = trade 0.189 + roll 0.079 | wheat trade 0.067 roll 0.008
+  rule    ES 0.305 r 2.21 ret 1.03 cost 0.279 = trade 0.194 + roll 0.084 | wheat trade 0.070 roll 0.007
+  capV    ES 0.395 r 2.30 ret 1.01 cost 0.256 = trade 0.159 + roll 0.096 | wheat trade 0.080 roll 0.016
+  B2      ES 0.617 r 2.47 ret 0.53 cost 0.562 = trade 0.479 + roll 0.082 | wheat trade 0.354 roll 0.010
+== user 4115
+  B0      ES 0.879 r 2.39 ret 1.85 cost 0.476 = trade 0.320 + roll 0.156 | wheat trade 0.290 roll 0.049
+  alert   ES 0.428 r 2.43 ret 0.29 cost 0.288 = trade 0.232 + roll 0.057 | wheat trade 0.206 roll 0.010
+  single  ES 0.287 r 2.21 ret 0.98 cost 0.277 = trade 0.196 + roll 0.081 | wheat trade 0.095 roll 0.012
+  rule    ES 0.305 r 2.21 ret 1.02 cost 0.288 = trade 0.202 + roll 0.086 | wheat trade 0.099 roll 0.010
+  capV    ES 0.395 r 2.30 ret 1.00 cost 0.265 = trade 0.167 + roll 0.098 | wheat trade 0.113 roll 0.022
+  B2      ES 0.617 r 2.48 ret 0.51 cost 0.591 = trade 0.507 + roll 0.084 | wheat trade 0.498 roll 0.015
+single - alert ES95 -0.142 [-0.190, -0.098] ret 0.692 [-0.394, 2.098] ES/sd -0.220 [-0.351, -0.095]
+capV - alert ES95 -0.033 [-0.068, -0.001] ret 0.715 [-0.185, 1.733] ES/sd -0.134 [-0.236, -0.040]
+alert - B2 ES95 -0.189 [-0.221, -0.152] ret -0.219 [-1.454, 0.890] ES/sd -0.044 [-0.114, 0.057]
+== month 4115
+  B0      ES 0.880 r 2.39 ret 1.79 cost 0.537 = trade 0.398 + roll 0.140 | wheat trade 0.976 roll 0.075
+  alert   ES 0.429 r 2.43 ret 0.21 cost 0.369 = trade 0.319 + roll 0.051 | wheat trade 0.879 roll 0.023
+  single  ES 0.287 r 2.21 ret 0.98 cost 0.278 = trade 0.207 + roll 0.071 | wheat trade 0.321 roll 0.036
+  rule    ES 0.305 r 2.21 ret 1.02 cost 0.287 = trade 0.211 + roll 0.075 | wheat trade 0.324 roll 0.034
+  capV    ES 0.395 r 2.30 ret 0.99 cost 0.275 = trade 0.189 + roll 0.086 | wheat trade 0.375 roll 0.040
+  B2      ES 0.618 r 2.48 ret 0.40 cost 0.694 = trade 0.619 + roll 0.075 | wheat trade 1.490 roll 0.034
+single - alert ES95 -0.142 [-0.191, -0.098] ret 0.773 [-0.312, 2.180] ES/sd -0.222 [-0.356, -0.097]
+capV - alert ES95 -0.034 [-0.067, -0.002] ret 0.786 [-0.119, 1.812] ES/sd -0.135 [-0.237, -0.041]
+alert - B2 ES95 -0.189 [-0.221, -0.153] ret -0.196 [-1.420, 0.899] ES/sd -0.044 [-0.115, 0.061]
+== p95 4115
+  B0      ES 0.883 r 2.40 ret 1.17 cost 1.156 = trade 0.903 + roll 0.253 | wheat trade 3.810 roll 0.639
+  alert   ES 0.431 r 2.44 ret -0.15 cost 0.725 = trade 0.648 + roll 0.077 | wheat trade 2.708 roll 0.131
+  single  ES 0.288 r 2.22 ret 0.77 cost 0.489 = trade 0.385 + roll 0.104 | wheat trade 1.242 roll 0.154
+  rule    ES 0.306 r 2.22 ret 0.81 cost 0.505 = trade 0.400 + roll 0.105 | wheat trade 1.301 roll 0.134
+  capV    ES 0.396 r 2.30 ret 0.73 cost 0.536 = trade 0.394 + roll 0.142 | wheat trade 1.488 roll 0.289
+  B2      ES 0.622 r 2.49 ret -0.53 cost 1.624 = trade 1.511 + roll 0.113 | wheat trade 6.542 roll 0.194
+single - alert ES95 -0.143 [-0.193, -0.100] ret 0.917 [-0.172, 2.314] ES/sd -0.225 [-0.359, -0.101]
+capV - alert ES95 -0.034 [-0.068, -0.002] ret 0.880 [-0.014, 1.909] ES/sd -0.138 [-0.241, -0.046]
+alert - B2 ES95 -0.191 [-0.224, -0.155] ret 0.378 [-0.875, 1.495] ES/sd -0.047 [-0.120, 0.057]
+
+real	0m34.947s
+user	0m33.781s
+sys	0m0.799s
