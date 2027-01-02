@@ -1,0 +1,24 @@
+new kurt multiplier of |F| by market [1.79, 2.01, 2.08, 1.75, 1.94, 1.72, 2.68, 2.34] capped [1.21, 1.24, 1.32, 1.14, 1.22, 1.17, 1.45, 1.33]
+new B0             ratio 2.222 perm 2.182 | kurt actual 6.11 mixture(normal) 3.78 inst-mixture 6.23 | CV 0.24 pause 0.00 port0 0.000 | ratio of conditionally standardized 2.131 kurt 3.67
+    rms by yr {2008: 1.21, 2009: 1.26, 2010: 0.88, 2011: 0.94, 2014: 0.9, 2020: 1.17}
+    rms by yr {2008: 1.13, 2009: 1.1, 2010: 0.94, 2011: 0.96, 2014: 0.91, 2020: 1.19}
+new B3             ratio 2.349 perm 2.338 | kurt actual 8.34 mixture(normal) 7.02 inst-mixture 12.95 | CV 0.52 pause 0.34 port0 0.002 | ratio of conditionally standardized 2.161 kurt 3.99
+    rms by yr {2008: 0.86, 2009: 2.13, 2010: 0.97, 2011: 0.93, 2014: 0.76, 2020: 1.05}
+new F              ratio 2.334 perm 2.334 | kurt actual 13.34 mixture(normal) 12.32 inst-mixture 15.51 | CV 0.64 pause 0.34 port0 0.010 | ratio of conditionally standardized 2.106 kurt 4.01
+    rms by yr {2008: 0.83, 2009: 2.7, 2010: 0.77, 2011: 0.94, 2014: 0.73, 2020: 0.87}
+new cap5           ratio 2.165 perm 2.143 | kurt actual 4.87 mixture(normal) 3.35 inst-mixture 3.83 | CV 0.17 pause 0.00 port0 0.000 | ratio of conditionally standardized 2.116 kurt 3.67
+    rms by yr {2008: 1.08, 2009: 1.15, 2010: 0.9, 2011: 0.95, 2014: 0.84, 2020: 1.21}
+new FN             ratio 2.196 perm 2.267 | kurt actual 7.01 mixture(normal) 4.33 inst-mixture 9.56 | CV 0.37 pause 0.41 port0 0.020 | ratio of conditionally standardized 2.082 kurt 3.99
+    rms by yr {2008: 1.14, 2009: 0.45, 2010: 0.87, 2011: 1.24, 2014: 1.01, 2020: 1.2}
+new B3 pause->.5   ratio 2.235 perm 2.225 | kurt actual 5.85 mixture(normal) 4.81 inst-mixture 7.89 | CV 0.33 pause 0.34 port0 0.000 | ratio of conditionally standardized 2.120 kurt 3.70
+    rms by yr {2008: 1.06, 2009: 1.8, 2010: 0.9, 2011: 0.94, 2014: 0.81, 2020: 1.14}
+new F pause->.5    ratio 2.250 perm 2.219 | kurt actual 6.59 mixture(normal) 5.50 inst-mixture 6.98 | CV 0.35 pause 0.34 port0 0.000 | ratio of conditionally standardized 2.129 kurt 3.70
+    rms by yr {2008: 1.05, 2009: 2.01, 2010: 0.81, 2011: 0.94, 2014: 0.81, 2020: 1.09}
+new FN pause->.5   ratio 2.196 perm 2.159 | kurt actual 5.62 mixture(normal) 3.54 inst-mixture 4.96 | CV 0.21 pause 0.41 port0 0.000 | ratio of conditionally standardized 2.130 kurt 3.69
+    rms by yr {2008: 1.17, 2009: 1.15, 2010: 0.87, 2011: 1.02, 2014: 0.91, 2020: 1.22}
+  perm cap5 - F -0.190 [-0.339, -0.046]
+  perm cap5 - FN -0.124 [-0.221, -0.026]
+  perm FN - B3 -0.071 [-0.208, 0.069]
+  perm FN pause->.5 - FN -0.108 [-0.200, -0.011]
+  perm FN - F -0.067 [-0.206, 0.078]
+mean a 2009 {'B3': 0.99, 'F': 0.99, 'cap5': 0.62, 'FN': 0.14} share days 2009 0.06230226332440983
